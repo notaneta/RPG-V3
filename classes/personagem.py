@@ -1,10 +1,15 @@
-from habilidades import listahabilidades
 from copy import deepcopy
+
 from magias import listamagias
+
+from .habilidades import listahabilidades
+
 
 class Personagem:
 
-    def __init__(self, nome, vida, ataque, defesa, mana, ouro, nivel, xp, xplevel, foco):
+    def __init__(
+        self, nome, vida, ataque, defesa, mana, ouro, nivel, xp, xplevel, foco
+    ):
 
         self.nome = nome
         self.vida = vida
@@ -19,31 +24,38 @@ class Personagem:
         self.xplevel = xplevel
         self.foco = foco
         self.focomax = 100
-        self.focogen = 0.02        # Gerador de furia aumenta conforme derrota chefes ou eventos rolam, ou até mesmo lugar para aumentar
+        self.focogen = 0.02  # Gerador de furia aumenta conforme derrota chefes ou eventos rolam, ou até mesmo lugar para aumentar
         # O inventário vazio, é uma lista de objetos
         self.inventario = []
         self.magiasaprendidas = [listamagias[0]]
-        self.habilidadesaprendidas=[listahabilidades[0]]
+        self.habilidadesaprendidas = [listahabilidades[0]]
         self.turnos_veneno = 0
         self.contador_gelo = 0
         self.turnos_stun = 0
 
     def mostrar_status(self):
         print(f"============ {self.nome.upper()} ============")
-        print(f"Vida: {int(self.vida)}/{self.vidamax}   Mana: {int(self.mana)}/{self.manamax}")
+        print(
+            f"Vida: {int(self.vida)}/{self.vidamax}   Mana: {int(self.mana)}/{self.manamax}"
+        )
         print(f"Ataque: {self.ataque}      Defesa: {self.defesa}")
-        print(f"Ouro: {self.ouro}        Nível: {self.nivel}")    
+        print(f"Ouro: {self.ouro}        Nível: {self.nivel}")
 
     def subirnivel(self):
-        from habilidades import listahabilidades
+        from classes.habilidades import listahabilidades
         from magias import listamagias
+
         mensagens = []
         while self.xp >= self.xplevel:
 
             self.vidamax = int(self.vidamax * 1.06)
-            self.vida = int(min(self.vidamax, self.vida + self.vidamax * 0.40))      # Recupera vida 40% ao subir de level
+            self.vida = int(
+                min(self.vidamax, self.vida + self.vidamax * 0.40)
+            )  # Recupera vida 40% ao subir de level
             self.manamax = int(self.manamax * 1.10)
-            self.mana = int(min(self.manamax, self.mana + self.manamax * 0.40))    # Recupera mana 40% ao subir de level
+            self.mana = int(
+                min(self.manamax, self.mana + self.manamax * 0.40)
+            )  # Recupera mana 40% ao subir de level
             self.ataque = int(self.ataque * 1.07)
             self.defesa += 1
             self.xp -= self.xplevel
@@ -55,15 +67,18 @@ class Personagem:
             mensagens.append(f"Você teve seu HP e MP restaurado em 40%")
 
             for skill in listahabilidades:
-                if skill.requisito <= self.nivel and skill not in self.habilidadesaprendidas:   # Para cada SKILL que o requisito estiver acima ou igual o nivel do heroi, adicionar ela para o heroi
+                if (
+                    skill.requisito <= self.nivel
+                    and skill not in self.habilidadesaprendidas
+                ):  # Para cada SKILL que o requisito estiver acima ou igual o nivel do heroi, adicionar ela para o heroi
                     mensagens.append(self.aprenderhabilidade(skill))
             for magia in listamagias:
-                if magia.requisito <= self.nivel and magia not in self.magiasaprendidas:  # Além disso verifica se a magia ou skill já não foi aprendida, para evitar duplicidade
+                if (
+                    magia.requisito <= self.nivel and magia not in self.magiasaprendidas
+                ):  # Além disso verifica se a magia ou skill já não foi aprendida, para evitar duplicidade
                     mensagens.append(self.aprendermagia(magia))
-        return  mensagens
+        return mensagens
 
-
-        
     def adicionar_pocoes(self, novo_item):
         for item in self.inventario:
             if item.nome == novo_item.nome:
@@ -72,7 +87,6 @@ class Personagem:
                 return
         self.inventario.append(deepcopy(novo_item))
         print(f"\nNovo item obtido: {novo_item.nome}!")
-
 
     def removeritem(self, item_removido):
         for item in self.inventario:
@@ -84,15 +98,17 @@ class Personagem:
 
     def equipar_ataque(self, amuleto):
         self.amuleto_ataque = amuleto
-        print(f"{amuleto.nome} equipado (Ataque +{amuleto.dano}).") # Apenas mostrar no terminal o dano do heroi
+        print(
+            f"{amuleto.nome} equipado (Ataque +{amuleto.dano})."
+        )  # Apenas mostrar no terminal o dano do heroi
         return self.ataque
 
     def equipar_defesa(self, amuleto):
-        self.amuleto_defesa = amuleto           # Apenas mostrar no terminal a defesa do heroi
+        self.amuleto_defesa = amuleto  # Apenas mostrar no terminal a defesa do heroi
         print(f"{amuleto.nome} equipado (Defesa +{amuleto.defesa}).")
         return self.defesa
 
-    def mostrar_inventario_pocoes(self):   
+    def mostrar_inventario_pocoes(self):
         """Exibe todos os itens que o personagem possui."""
         print(f"\n========== INVENTÁRIO DE {self.nome.upper()} ==========")
         if not self.inventario:
@@ -101,7 +117,8 @@ class Personagem:
             return
         for i, item in enumerate(self.inventario, start=1):
             print(
-                f"{i} - {item.nome:<18} | Qtd: x{item.quantidade:<2} | Cura: {item.cura}")
+                f"{i} - {item.nome:<18} | Qtd: x{item.quantidade:<2} | Cura: {item.cura}"
+            )
 
         print("==========================================")
 
@@ -109,7 +126,7 @@ class Personagem:
         self.magiasaprendidas.append(nova_magia)
         return f"Nova Magia aprendida: {nova_magia.nome}!"
 
-    def mostrarmagias(self):   
+    def mostrarmagias(self):
         """Exibe todas as magias que o personagem possui."""
         print(f"\n========== MAGIAS DE {self.nome.upper()} ==========")
         if not self.magiasaprendidas:
@@ -117,8 +134,7 @@ class Personagem:
             print("==========================================")
             return
         for i, magia in enumerate(self.magiasaprendidas, start=1):
-            print(
-                f"{i} - {magia.nome:<18} | Dano: {magia.dano:<2} | MP {magia.custo}")
+            print(f"{i} - {magia.nome:<18} | Dano: {magia.dano:<2} | MP {magia.custo}")
 
         print("==========================================")
 
@@ -126,7 +142,7 @@ class Personagem:
         self.habilidadesaprendidas.append(nova_habilidade)
         return f"Nova Habilidade aprendida: {nova_habilidade.nome}!"
 
-    def mostrarSkill(self):   
+    def mostrarSkill(self):
         """Exibe todas as habilidade que o personagem possui."""
         print(f"\n========== HABILIDADES DE {self.nome.upper()} ==========")
         if not self.habilidadesaprendidas:
@@ -135,7 +151,8 @@ class Personagem:
             return
         for i, skill in enumerate(self.habilidadesaprendidas, start=1):
             print(
-                f"{i} - {skill.nome:<18} | Dano: {skill.dano:<2} | Fúria: {skill.custo}")
+                f"{i} - {skill.nome:<18} | Dano: {skill.dano:<2} | Fúria: {skill.custo}"
+            )
 
         print("==========================================")
 
@@ -151,14 +168,3 @@ class Personagem:
         self.turnos_veneno = 0  # limpa efeitos de boss, senão volta envenenado
         self.contador_gelo = 0
         self.turnos_stun = 0
-
-class Heroi(Personagem):
-    def __init__(self, nome):   #  nome, vida 180, ataque 13, defesa 7, mana 30, ouro 30, nivel 1, xp 0, xplevel 40 , foco 0):
-        super().__init__(nome, 170, 65, 27, 30, 30, 1, 0, 40, 0) # Herdou os parametros de personagem / Aqui já configuro os status inicias também
-        from vilas import vila_inicial
-        self.vila_atual = vila_inicial
-        import mundo  
-        self.zona_atual = mundo.zona1_floresta
-
-# ATAQUE PADRÃO É 13
-# Defesa 7

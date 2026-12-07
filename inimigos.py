@@ -1,4 +1,6 @@
 import random
+from classes.boss import Boss
+from classes.inimigo import Inimigo
 from lore import dialogo
 
 texto_lobo = True
@@ -7,73 +9,6 @@ acabou_de_ativar = False
 frase_golem = False
 frase_sombra = False
 frase_sombra2 = False
-
-class Monstro:
-
-    def __init__(self, nome, vida, ataque, ouro, xp):
-
-        self.nome = nome
-        self.vida = vida
-        self.vidamax = vida
-        self.ataque = ataque
-        self.ouro = ouro
-        self.xp = xp
-        self.skill_stun = False
-
-    def mostrar_status(self):
-        print(f"============ INIMIGO ============")
-        print(f"Nome: {self.nome}")
-        print(f"Vida: {self.vida}/{self.vidamax}")
-        print(f"Ataque: {self.ataque}")
-
-    def atacar_calculo(self, heroi, defendendo=False, gera_furia=True):
-        ataquefinal = max(1, self.ataque - heroi.defesa)
-        if defendendo:
-            ataquefinal = max(1, ataquefinal // 2)  # "dano pela metade"
-        heroi.vida -= ataquefinal
-        if gera_furia:
-            heroi.foco = min(100, heroi.foco + random.randint(3, 6) + heroi.focogen * 0.07)
-        return ataquefinal
-
-class Inimigo(Monstro):
-    def __init__(self, nome, vida, ataque, ouro, xp) : 
-        super().__init__(nome, vida, ataque, ouro, xp) # Herdou os parametros de monstro
-        self.defesa = 0
-        self.defesa_magica = 0
-        self.habilidade = None
-
-    def usar_habilidade(self, heroi):
-        return []
-
-class Boss(Monstro):        # EXCLUSIVO DOS BOSSES POR HORA , defesa magica e defesa(ataque)
-    def __init__(self, nome, vida, ataque, ouro, xp, habilidade, defesa) : 
-        super().__init__(nome, vida, ataque, ouro, xp) 
-        self.habilidade = habilidade
-        self.defesa = defesa
-        self.defesa_magica = 0
-        self.habilidade_usada = False
-        self.skill_stun = False
-
-    def mostrar_status(self):
-        print("============ INIMIGO ============")
-        print(f"Nome: {self.nome}")
-        print(f"Vida: {self.vida}/{self.vidamax}")
-        print(f"Ataque: {self.ataque}")
-
-    def atacar_calculo(self, heroi, defendendo=False, gera_furia=True):
-        ataquefinal = max(1, self.ataque - heroi.defesa)
-        if defendendo:
-            ataquefinal = max(1, ataquefinal // 2)  # "dano pela metade"
-        heroi.vida -= ataquefinal
-        if gera_furia:
-            heroi.foco = min(100, heroi.foco + random.randint(3, 6) + heroi.focogen * 0.07)
-        return ataquefinal
-
-    def usar_habilidade(self, heroi):
-        mensagens = []
-        for habilidade in self.habilidade:
-            mensagens += habilidade(heroi, self)
-        return mensagens
 
 def slime_absorção(heroi, boss):
     mensagens = []

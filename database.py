@@ -1,6 +1,6 @@
 # criar_banco.py
 import sqlite3, copy
-from heroi import Heroi
+from classes.heroi import Heroi
 import progresso
 import vilas
 from caminhos import CAMINHO_BANCO
@@ -312,7 +312,7 @@ def carregar_heroi():
     heroi.habilidadesaprendidas = []          # ← limpa o que o __init__ pôs
 
     cursor.execute("SELECT nome FROM habilidades_heroi WHERE heroi_id = ?", (slot_atual,))
-    from habilidades import listahabilidades
+    from classes.habilidades import listahabilidades
     for (nome_skill,) in cursor.fetchall():
         for skill in listahabilidades:
             if skill.nome == nome_skill:

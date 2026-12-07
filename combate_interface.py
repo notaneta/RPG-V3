@@ -5,10 +5,9 @@ Fluxo:
     2. iniciar_combate(heroi, inimigo) -> preenche a tela com os dados (a cada combate)
     3. os botões chamam atacar(), abrir_magias(), etc.
 """
-import random
 from copy import deepcopy
-from magias import listamagias, executar_magia
-from habilidades import listahabilidades, executar_skill
+from magias import executar_magia
+from classes.habilidades import executar_skill
 import customtkinter as ctk
 
 COR_MSG = {

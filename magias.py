@@ -1,14 +1,5 @@
-class magias:
-    def __init__(self,id, nome, dano, custo, requisito):
-        self.id = id
-        self.nome = nome
-        self.dano = dano
-        self.custo = custo
-        self.requisito = requisito
+from classes.magias import Magias
 
-    def mostrarmagias(self):
-        print(f"Dano: {self.dano}")
-        print(f"Custo MP: {self.custo}")
 
 def usarmagia(heroi, inimigo):
     if not heroi.magiasaprendidas:
@@ -60,14 +51,14 @@ def executar_magia(heroi, inimigo, magia):
 
 listamagias = [
     # Nome, Dano, Custo MP, Nível Requisito
-    magias("1", "Chamas de Fogo", 22, 18, 2),
-    magias("2", "Espinho de Gelo", 45, 30, 4),
-    magias("3", "Bola de fogo", 75, 48, 6),
-    magias("4", "Relâmpago Arcano", 115, 68, 10),
-    magias("5", "Cometa Sombrio", 160, 95, 14),
+    Magias("1", "Chamas de Fogo", 22, 18, 2),
+    Magias("2", "Espinho de Gelo", 45, 30, 4),
+    Magias("3", "Bola de fogo", 75, 48, 6),
+    Magias("4", "Relâmpago Arcano", 115, 68, 10),
+    Magias("5", "Cometa Sombrio", 160, 95, 14),
 ]
 
 magia_boss = [
-    magias("3", "Chamas do Dragão", 99, 70, "Após Derrotar um boss"),           # Será recebida após lutar contra 1 boss
-    magias("9", "Forma do Caos", 10000, 1, "Oculto"),   # Magia secreta, comprada ou adquirida depois de certo requisito
+    Magias("3", "Chamas do Dragão", 99, 70, "Após Derrotar um boss"),           # Será recebida após lutar contra 1 boss
+    Magias("9", "Forma do Caos", 10000, 1, "Oculto"),   # Magia secreta, comprada ou adquirida depois de certo requisito
 ]

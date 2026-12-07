@@ -38,3 +38,13 @@ Execute o projeto com
 uv run python main.py
 
 ```
+
+rodar o `black` e o `isort`
+Black é um formatter
+Isort alinha as importações
+
+```bash
+uv run isort <arquivo>
+uv run black <arquivo>
+
+```

@@ -3,7 +3,7 @@ import sys
 from util import limpar_tela, barra_hp, barra_mp, barra_furia, largura, acampamento_ativo, set_acampamento
 from itens import usaritem
 from magias import usarmagia, listamagias
-from habilidades import usarfoco , listahabilidades
+from classes.habilidades import usarfoco , listahabilidades
 
 def combateini(heroi, inimigo):   # Heroi e inimigo dentro do parenteses, recebem os dados que foram enviados em ordem no parenteses do main
 

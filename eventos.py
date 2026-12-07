@@ -1,9 +1,10 @@
 import random, copy
+from classes.cores import Cores
 from inimigos import boss_caverna, boss_montanhasgeladas, boss_floresta, inimigos_floresta, inimigos_caverna, boss_yeti, Bandido
 from itens import poçoes
 from combate import combatesys
 from lore import dialogo, copia_heroi_dialogo, copia_heroi_dialogo2
-from util import acampamento_ativo, set_acampamento, limpar_tela, Cores
+from util import acampamento_ativo, set_acampamento, limpar_tela
 import progresso
 
 def acampamento(heroi):

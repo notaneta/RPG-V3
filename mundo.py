@@ -1,86 +1,14 @@
 import random, copy, sys
 
+from classes.progressao import Progressao
 from combate import combateini, combatesys
 from inimigos import boss_floresta, boss_caverna, inimigos_caverna, inimigos_floresta, inimigos_montanhasgeladas, \
     boss_montanhasgeladas, inimigos_castelo, boss_castelo_do_caos, boss_abismo
-from util import limpar_tela, Cores
+from util import limpar_tela
 from lore import boss_final_dialogo, dialogo_FINAL_verdadeiro
 
 dialogo2_boss = False
 import progresso
-
-
-class Progressao:
-
-    def __init__(self, nome, lista_inimigos, boss, proximo_cenario):
-        self.nome = nome
-        self.lista_inimigos = lista_inimigos
-        self.boss = boss
-        self.bossderrotado = False
-        self.progresso = 0
-        self.lutas_para_boss = 5
-        self.boss_especial_derrotado = False
-        self.proximo_cenario = proximo_cenario
-
-    def __eq__(self, outro):
-        if not isinstance(outro, Progressao):
-            return NotImplemented
-        return self.nome == outro.nome
-
-    def __hash__(self):
-        return hash(self.nome)
-
-    def explorar(self, heroi):
-        inimigoaleatório = copy.deepcopy(random.choice(self.lista_inimigos))
-        combateini(heroi, inimigoaleatório)
-        return
-
-    def chamarboss(self, heroi):
-        global dialogo2_boss
-        if not self.bossderrotado and self.progresso >= self.lutas_para_boss:
-            inimigo = copy.deepcopy(self.boss[0])
-            inimigo.nome = f"{Cores.VERMELHO}{inimigo.nome}{Cores.RESET}"
-            if self == zona4_castelo_do_caos:
-                boss_final_dialogo(heroi, inimigo)
-
-            combatesys(heroi, inimigo)
-
-            if progresso.final_verdadeiro and dialogo2_boss == False:
-                dialogo_FINAL_verdadeiro(heroi, inimigo)
-                dialogo2_boss = True
-
-    def chamar_boss_especial(self, heroi):
-        if heroi.zona_atual == zona4_castelo_do_caos:
-            from eventos import evento_raid_vila_destruida
-            evento_raid_vila_destruida(heroi)
-            limpar_tela()
-            heroi.focogen += 0.1
-            print("Parabéns! Você venceu a luta e sua geração de Fúria aumentou em +0.5\n")
-            heroi.vida = heroi.vidamax
-            heroi.mana = heroi.manamax
-            print("Seu HP e MP foram restaurados!\n")
-            input("Pressione ENTER para continuar...")
-
-            return
-
-        inimigo = copy.deepcopy(self.boss[1])
-        inimigo.nome = f"{Cores.VERMELHO}{inimigo.nome}{Cores.RESET}"
-        combatesys(heroi, inimigo)
-        if inimigo.vida <= 0:
-            limpar_tela()
-            heroi.focogen += 0.3
-            print("Parabéns! Você venceu a luta e sua geração de Fúria aumentou em +0.5")
-            input("Pressione ENTER para continuar...")
-
-            return
-
-    def avançarjogo(self):
-        self.progresso += 1
-
-    def explorar(self, heroi):
-        inimigoaleatório = copy.deepcopy(random.choice(self.lista_inimigos))
-        combateini(heroi, inimigoaleatório)
-        return
 
 
 # ============================================================
@@ -200,6 +128,7 @@ def hud_mundo(heroi):
 
 
 def menumundo(heroi):
+    global dialogo2_boss
     while True:
         limpar_tela()
         if heroi.zona_atual.progresso >= 5 and heroi.zona_atual.bossderrotado == False:
@@ -213,12 +142,12 @@ def menumundo(heroi):
             heroi.zona_atual.progresso = 5
             print("A luta final irá começar, esteja preparado!")
             input("Pressione ENTER para continuar...")
-            heroi.zona_atual.chamarboss(heroi)
+            dialogo2_boss = heroi.zona_atual.chamarboss(heroi,zona4_castelo_do_caos, dialogo2_boss, progresso.final_verdadeiro)
 
         if opcao == "1":
             if heroi.zona_atual.bossderrotado == False:
                 if heroi.zona_atual.progresso >= 5:
-                    heroi.zona_atual.chamarboss(heroi)
+                    heroi.zona_atual.chamarboss(heroi,zona4_castelo_do_caos, dialogo2_boss, progresso.final_verdadeiro)
                     heroi.zona_atual.bossderrotado = True
                     from database import salvar_heroi
                     salvar_heroi(heroi)
@@ -234,7 +163,7 @@ def menumundo(heroi):
                     escolha = input(
                         "Você sente uma sensação estranha....\n[ALERTA][PERIGO] Algo MUITO PODEROSO parece estar vindo para lutar contra você!\n[1] - Lutar\n[2] - Sair\n")
                     if escolha == "1":
-                        heroi.zona_atual.chamar_boss_especial(heroi)
+                        heroi.zona_atual.chamar_boss_especial(heroi, zona4_castelo_do_caos)
                         heroi.zona_atual.boss_especial_derrotado = True
                         from database import salvar_heroi
                         salvar_heroi(heroi)

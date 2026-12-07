@@ -1,4 +1,4 @@
-class foco:
+class Foco:
     def __init__(self, id, nome, dano, custo, requisito):
         self.id = id
         self.nome = nome
@@ -24,7 +24,9 @@ def usarfoco(heroi, inimigo):
         skill.mostrarskill(i)
         print("-" * 20)
 
-    escolha = input("Digite o N* da habilidade que deseja usar, ou 0 para não fazer nada\n").strip()
+    escolha = input(
+        "Digite o N* da habilidade que deseja usar, ou 0 para não fazer nada\n"
+    ).strip()
 
     if escolha == "0":
         print("Você não faz nada...")
@@ -46,7 +48,9 @@ def usarfoco(heroi, inimigo):
     habilidade = heroi.habilidadesaprendidas[indice]
 
     if heroi.foco < habilidade.custo:
-        print(f"Foco insuficiente. Você tem {int(heroi.foco)}, precisa de {habilidade.custo}.")
+        print(
+            f"Foco insuficiente. Você tem {int(heroi.foco)}, precisa de {habilidade.custo}."
+        )
         input("Pressione ENTER para continuar...")
         return False
 
@@ -57,6 +61,7 @@ def usarfoco(heroi, inimigo):
     print(f"Foco restante: {int(heroi.foco)}")
     input("Pressione ENTER para continuar...")
     return True
+
 
 def executar_skill(heroi, inimigo, skill):
     if heroi.foco >= skill.custo:
@@ -70,14 +75,18 @@ def executar_skill(heroi, inimigo, skill):
 
 listahabilidades = [
     # Id, Nome, Dano, Custo Foco, Nível
-    foco("1", "Golpe Flamejante", 30, 25, 1),
-    foco("2", "Corte Vorpal", 60, 40, 3),
-    foco("3", "Lâmina do Dragão", 105, 60, 7),
-    foco("4", "Impacto Sísmico", 150, 80, 12),
-    foco("5", "Execução Divina", 210, 100, 18),
+    Foco("1", "Golpe Flamejante", 30, 25, 1),
+    Foco("2", "Corte Vorpal", 60, 40, 3),
+    Foco("3", "Lâmina do Dragão", 105, 60, 7),
+    Foco("4", "Impacto Sísmico", 150, 80, 12),
+    Foco("5", "Execução Divina", 210, 100, 18),
 ]
 
 lista_habilidades_exclusivas = [
-    foco("10", "Corte Dimensional", 99, 100, "Após Derrotar um boss"),  # Recebida após derrotar 1 boss
-    foco("11", "Multiplos Golpes", 10000, 100, "Oculto"),               # Secreta, adquirida depois de certo requisito
+    Foco(
+        "10", "Corte Dimensional", 99, 100, "Após Derrotar um boss"
+    ),  # Recebida após derrotar 1 boss
+    Foco(
+        "11", "Multiplos Golpes", 10000, 100, "Oculto"
+    ),  # Secreta, adquirida depois de certo requisito
 ]

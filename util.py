@@ -1,15 +1,6 @@
 import os
 import shutil
 
-class Cores:
-    CIANO    = "\033[96m"
-    AMARELO  = "\033[93m"
-    VERDE    = "\033[92m"
-    VERMELHO = "\033[91m"
-    AZUL     = "\033[94m"
-    CINZA    = "\033[90m"
-    RESET    = "\033[0m"
-
 def limpar_tela():
     os.system("cls" if os.name == "nt" else "clear")
     print("\033[H\033[J", end="")

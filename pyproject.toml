@@ -9,3 +9,9 @@ dependencies = [
     "customtkinter>=6.0.0",
     "pillow>=12.0.0",
 ]
+
+[dependency-groups]
+dev = [
+    "black>=26.12.0",
+    "isort>=9.0.2",
+]

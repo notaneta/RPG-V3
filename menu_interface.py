@@ -21,7 +21,7 @@ from copy import deepcopy
 import combate_interface
 import itens
 import mundo
-from heroi import Heroi
+from classes.heroi import Heroi
 from itens import poçoes
 
 ctk.set_appearance_mode("dark")
